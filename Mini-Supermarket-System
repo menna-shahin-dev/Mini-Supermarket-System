@@ -1,0 +1,114 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    const double TAX = 0.14;
+    string name;
+    double total = 0, discount = 0, final = 0;
+    int choice;
+    bool isMember = false;
+    char m;
+
+    cout << "Welcome to Mini Supermarket" << endl;
+    cout << "Enter your name: ";
+    cin >> name;
+
+    do {
+        cout << "\n1. Buy\n2. View Bill\n3. Checkout\n4. Exit" << endl;
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: {
+                int n;
+                cout << "How many products? ";
+                cin >> n;
+                if (n <= 0) {
+                    cout << "Invalid number!" << endl;
+                    break;
+                }
+                for (int i = 1; i <= n; i++) {
+                    int p, q;
+                    double price = 0;
+                    cout << "Product " << i << " (1=Milk 30, 2=Bread 15, 3=Rice 50): ";
+                    cin >> p;
+                    cout << "Quantity: ";
+                    cin >> q;
+
+                    if (q <= 0) {
+                        cout << "Invalid quantity!" << endl;
+                        continue;
+                    }
+                    if (p == 1) price = 30;
+                    else if (p == 2) price = 15;
+                    else if (p == 3) price = 50;
+                    else {
+                        cout << "Invalid product!" << endl;
+                        continue;
+                    }
+                    total = total + (price * q);
+                }
+                cout << "Total now = " << total << endl;
+                break;
+            }
+            case 2: {
+                cout << "Customer: " << name << endl;
+                cout << "Total: " << total << endl;
+                if (total == 0) {
+                    cout << "Status: Cart is empty" << endl;
+                } else {
+                    cout << "Status: Items in cart" << endl;
+                }
+                break;
+            }
+            case 3: {
+                if (total == 0) {
+                    cout << "Cart is empty! Buy first." << endl;
+                    break;
+                }
+                cout << "Do you have membership? (y/n): ";
+                cin >> m;
+                if (m == 'y' || m == 'Y') {
+                    isMember = true;
+                } else {
+                    isMember = false;
+                }
+
+                // Condition with && and Nested if
+                if (total >= 200 && isMember) {
+                    discount = total * 0.10;
+                    cout << "10% Member Discount!" << endl;
+                    // Nested if
+                    if (total >= 500) {
+                        cout << "VIP Customer!" << endl;
+                    } else {
+                        cout << "Thank you for being a member!" << endl;
+                    }
+                } else if (total >= 200 && !isMember) {
+                    discount = total * 0.05;
+                    cout << "5% Discount!" << endl;
+                } else {
+                    discount = 0;
+                    cout << "No Discount" << endl;
+                }
+
+                final = (total - discount) + (total - discount) * TAX;
+                cout << "Discount: " << discount << endl;
+                cout << "Final Total: " << final << endl;
+                cout << "Status: Payment Successful" << endl;
+                break;
+            }
+            case 4: {
+                cout << "Goodbye " << name << endl;
+                break;
+            }
+            default: {
+                cout << "Invalid choice!" << endl;
+                break;
+            }
+        }
+    } while (choice != 4);
+
+    return 0;
+}
